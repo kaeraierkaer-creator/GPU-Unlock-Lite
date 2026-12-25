@@ -2,7 +2,7 @@
 
 CMP 40HX 的 Windows 内解锁工具，V1。
 
-功能：算力（SS0/SS1）、光追 TTU、PCIe Gen2。不用 U 盘、不进 EFI、不用测试签名。
+功能：算力（SS0/SS1）、光追 TTU、PCIe Gen2。
 
 ## 实测环境
 
