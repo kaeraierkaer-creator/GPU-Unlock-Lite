@@ -1,8 +1,8 @@
 ﻿# GPU-Unlock Lite
 
-CMP 40HX 的 Windows 内解锁小工具（V1，第一个版本）。只做一件事：把 **算力（SS0/SS1）+ 光追 TTU + PCIe Gen2** 一次点出来，不用 U 盘、不进 EFI、不用测试签名。
+这块 CMP 40HX 在 Windows 里解锁用的：算力（SS0/SS1）、光追 TTU、PCIe Gen2，点一下就完事，不用 U 盘、不进 EFI、也不用开测试签名。
 
-原版 GPU-Unlock 的界面太重，路线也绕，这里把这次实际跑通的一套流程单独抠出来，配了个最简单的窗口。
+原版 GPU-Unlock 太大、路线也绕，就把这次真正跑通的那套流程单独扒出来，配了个小窗口。这是 V1。
 
 ## 实测环境
 
@@ -12,11 +12,11 @@ CMP 40HX 的 Windows 内解锁小工具（V1，第一个版本）。只做一件
 - BIOS：Above 4G Decoding 开、ReBAR 开、CSM/Secure Boot 关
 - GSP 固件模式 EnableGpuFirmware=1
 
-别的版本（621 驱动、其他主板）没试过，不保证。
+**621.72（32.0.16.2172）实测过：不通过。** 3-gate 载荷在它的 booter（621.73.06）上不生效——SS0 还是 0、gate 没开。要适配 621 得重新做注入，没做。其他主板没试过。
 
 ## 用法
 
-1. 把整个 GPU-Unlock-Lite-V1 文件夹解压出来，双击里面的 `GPU-Unlock-Lite-V1.exe`（会弹 UAC，点是）。exe 依赖旁边的 scripts\、assets_std\ 等，**别只拷 exe 出去**。
+1. 双击 `GPU-Unlock-Lite-V1.exe`（会弹 UAC，点是）。首次运行会把自己的运行包解到 `%LOCALAPPDATA%\GPU-Unlock-Lite\V1\`。命令行版是另一个 zip：解压后双击 `一键解锁.bat`。
 2. 点「一键解锁」，等一两分钟
 3. 看到日志里 `gen2Ok=True` 就是成了；再点「检查状态」能看四项：
 
