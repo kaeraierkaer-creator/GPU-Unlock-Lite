@@ -1,8 +1,8 @@
 ﻿# GPU-Unlock Lite
 
-这块 CMP 40HX 在 Windows 里解锁用的：算力（SS0/SS1）、光追 TTU、PCIe Gen2，点一下就完事，不用 U 盘、不进 EFI、也不用开测试签名。
+CMP 40HX 的 Windows 内解锁工具，V1。
 
-原版 GPU-Unlock 太大、路线也绕，就把这次真正跑通的那套流程单独扒出来，配了个小窗口。这是 V1。
+功能：算力（SS0/SS1）、光追 TTU、PCIe Gen2。不用 U 盘、不进 EFI、不用测试签名。
 
 ## 实测环境
 
