@@ -60,15 +60,6 @@ CMP 40HX 的 Windows 内解锁工具，V1。
   - `assets_mod`、`assets_std`（GPU-Unlock 的资源目录：方案 JSON + 驱动文件）
   - 路径写死在脚本里（`$dir` / `$w`），换机器/换目录要改。
 
-## 踩过的坑
-
-- **Code 43**：单发之后如果没做“还原 stock 固件 + 重启设备”，设备会停在 43。
-  还原（`route restore compute-w2file`）+ `pnputil /restart-device` 一般能回来；不行就重启；再不行断电（拔电源 30 秒）。
-  偶尔需要「卸载设备节点 → 扫描硬件改动」再重启，设备名会从 `RTX 5090` 变回 `CMP 40HX`。
-- **别在 GPU-Unlock 界面点“安装”**：它会注册一个登录任务 `GPU-Unlock PCIe Gen3 Bring-up`，开机后自动跑一条老流程（v0.6.x，会在 TLS 那步失败）→ 设备又 43。这个任务我删过两次。要开机自动解锁的话，应该让它跑 `unlock_all.ps1`。
-- `XVE_LINK_CAP`（0x88084）低 4 位有时是 1 有时是 3 —— cap 是 1 的时候 TLS 写 2 不锁存，得靠 PnP 重载把 TLS 顶成 2 再拉 Gen2。
-- TLS 重试最后发现是“**时间**”问题：step3 之后约 85~95 秒 TLS 才肯变 2，sleep 8s 和 3s 都一样。别指望把 sleep 再压小多少。
-
 ## 来源
 
 - Cyridd/cmpunlocker v3.1.5 的 `windows/efi-rust/core/src/gen3.rs`（FUSE SENSE / EN_SW_OVERRIDE / TTU / policy 的顺序抄的这里，4-gate 那个版本还多了 SM 解锁 —— 没做进 Windows 流程）
